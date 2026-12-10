@@ -1,0 +1,23 @@
+<!doctype html><html><head><title>Synthetic vote</title></head><body>
+<form name="form" method="post">
+  <input id="form_username" name="form[username]">
+  <script src="https://www.google.com/recaptcha/api.js?hl=fr"></script>
+  <div class="g-recaptcha" data-sitekey="synthetic-v2-key" data-size="normal"
+       data-callback="" data-expired-callback="" data-bind="">
+    <div><iframe title="reCAPTCHA" src="https://www.google.com/recaptcha/api2/anchor?k=synthetic-v2-key"></iframe>
+    <textarea name="g-recaptcha-response" style="display: none"></textarea></div>
+    <iframe src="about:blank" style="display: none"></iframe>
+  </div>
+  <noscript><textarea name="g-recaptcha-response"></textarea></noscript>
+  <button type="submit">Voter</button>
+  <input type="hidden" name="form[_token]" value="synthetic-csrf">
+</form>
+<script>
+  // External Google requests are blocked by the fixture browser. Emulate only
+  // the public API; keep a real native form submission and browser DOM.
+  window.grecaptcha = {
+    getResponse() { return document.querySelector('.g-recaptcha textarea').value; },
+    reset() { document.querySelector('.g-recaptcha textarea').value = ''; }
+  };
+</script>
+</body></html>

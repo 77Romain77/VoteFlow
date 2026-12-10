@@ -1,0 +1,18 @@
+<!doctype html><title>Fixture vote form</title>
+<form id="voteForm" method="post" action="https://vote.top-serveurs.net/vote/minecraft/example">
+<input id="playername" name="playername">
+<button id="btnSubmitVote" type="submit" disabled>Vote</button>
+<div id="captcha" class="cf-turnstile"></div>
+</form>
+<script>
+function renderFixtureForm() {
+window.widgetId = window.turnstile.render('#captcha', {
+    sitekey: 'synthetic-sitekey',
+    callback(token) {
+        if (token !== 'synthetic-token') throw new Error('Unexpected fixture token');
+        document.querySelector('#btnSubmitVote').disabled = false;
+    }
+});
+}
+</script>
+<script src="/provider-api.js" onload="renderFixtureForm()"></script>

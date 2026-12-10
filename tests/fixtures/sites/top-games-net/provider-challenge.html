@@ -1,0 +1,18 @@
+<!doctype html><title>Just a moment...</title>
+<div id="challenge-stage"></div>
+<script>
+const loader = document.createElement('script');
+loader.src = '/provider-api.js';
+loader.onload = () => {
+window.turnstile.render('#challenge-stage', {
+    sitekey: 'synthetic-sitekey', action: 'managed',
+    cData: 'synthetic-data', chlPageData: 'synthetic-pagedata',
+    callback(token) {
+        if (token !== 'synthetic-token') throw new Error('Unexpected fixture token');
+        document.cookie = 'fixture_clearance=yes; Path=/';
+        location.reload();
+    }
+});
+};
+document.head.append(loader);
+</script>

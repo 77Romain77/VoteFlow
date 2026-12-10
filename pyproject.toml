@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "auto-vote"
+version = "0.1.0a2"
+description = "Windows-first voting CLI with persistent scheduling and proxy pools"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = [
+  "beautifulsoup4>=4.13", "filelock>=3.20", "alembic>=1.14", "httpx[socks]>=0.28", "keyring>=25.6",
+  "platformdirs>=4.3", "playwright>=1.51", "pydantic>=2.10",
+  "pydantic-settings>=2.7", "rich>=13.9", "sqlalchemy>=2.0", "typer>=0.15"
+]
+
+[dependency-groups]
+dev = ["build>=1.2", "mypy>=1.15", "pre-commit>=4.1", "pytest>=8.3", "pytest-asyncio>=0.25", "pytest-cov>=6", "ruff>=0.9"]
+
+[project.scripts]
+auto-vote = "avr.cli.app:main"
+avr = "avr.cli.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/avr"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 79
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=avr --cov-report=term-missing --cov-fail-under=85"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+branch = true
+omit = ["src/avr/browser/playwright_client.py", "src/avr/cli/*"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/reference/site-catalog.toml" = "avr/data/site-catalog.toml"
