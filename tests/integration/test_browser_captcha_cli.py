@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from click import unstyle
 from typer.testing import CliRunner
 
 from avr.captcha.twocaptcha import TwoCaptchaSolver
@@ -44,7 +45,7 @@ def test_solver_is_command_scoped(session, monkeypatch):
 def test_csrf_retry_requires_paid_opt_in(runner, args):
     result = runner.invoke(app, [*args, "--retry-csrf"])
     assert result.exit_code == 2
-    assert "--retry-csrf requires --solve-captcha" in result.output
+    assert "--retry-csrf requires --solve-captcha" in unstyle(result.output)
 
 
 @pytest.mark.parametrize(
